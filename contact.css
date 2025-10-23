@@ -1,0 +1,539 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Rubik', sans-serif;
+}
+
+
+.maintop {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+
+  font-family: 'Rubik', sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top1 h3 {
+  font-size: 17px;
+  font-weight: 400;
+  color: #333;
+  line-height: 30px;
+  margin-bottom: 2px;
+  display: inline-block;
+}
+
+.top1 p {
+  color: #868686;
+  display: block;
+  font-size: 14px;
+  line-height: 25px;
+}
+
+.search {
+  background: red;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1.5px solid #ed6663;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search:hover {
+  background: white;
+  color: blue;
+}
+
+.search i {
+  font-size: 14px;
+}
+
+/* button styling */
+.search button {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+/* ✅ Find Property Button */
+.find-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 20px;
+  font-weight: 500;
+}
+
+.find-btn:hover {
+  background: white;
+}
+
+/* ===== Popup Styles ===== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 800px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  animation: popupIn 0.3s ease;
+}
+
+@keyframes popupIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f3c88;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.dropdown-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dropdown-row select {
+  width: 23%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ✅ Popup Search Button */
+.search-btn {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.search-btn button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+
+.hero-navbar {
+  background-color: #0f4c81;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 90px;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.hero-navbar h1 {
+  margin-left: 180px;
+  color: #fff;
+  font-weight: 700;
+}
+.hero-navbar a
+{
+    text-decoration: none;
+
+}
+.navbar {
+  margin-right: 400px;
+}
+
+.navbar a {
+  color: #adbdcc;
+  text-decoration: none;
+  padding: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+/* Hamburger icon */
+.topmenu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 18px;
+  cursor: pointer;
+  margin-right: 100px;
+}
+
+.topmenu div {
+  width: 100%;
+  height: 3px;
+  background-color: red;
+  border-radius: 2px;
+}
+
+/* Overlay (hidden menu background) */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 15, 15, 0.95);
+  display: none;
+  /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Menu links inside overlay */
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-content a {
+  color: #adbdcc;
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menu-content a:hover {
+  color: white;
+}
+
+/* Optional: hide navbar when screen small */
+@media (max-width: 768px) {
+  .navbar {
+    display: none;
+  }
+
+  .topmenu {
+    display: flex;
+  }
+}
+
+.w_map {
+    margin-top: 168px;
+}
+.contact h1
+{
+  font-size: 35px;
+    line-height: 45px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+    color:  #1c2733;
+    margin-top: 30px;
+      font-family: 'Rubik', sans-serif;
+
+}
+.contact p{
+  font-size: 17px;
+    line-height: 28px;
+    margin: 10px auto 0px;
+    color: #777;
+    max-width: 604px;
+    text-align: center;
+      font-family: 'Rubik', sans-serif;
+
+}
+ 
+  .contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px; /* space between form & company info */
+  margin-top: 50px;
+  padding: 0 100px;
+}
+
+/* Contact Form */
+.contact-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 200px;
+}
+
+.form-btn button {
+  width: 150px;
+  height: 50px;
+  background: #007BFF;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form-btn button:hover {
+  background: #0056b3;
+}
+
+/* Company Info */
+.company-info {
+  flex: 1;
+  margin-left: 40px; /* thoda left margin as requested */
+}
+
+.company-info h1 {
+  font-size: 35px;
+  line-height: 40px;
+  color: var(--heading-color);
+  margin-bottom: 20px;
+  font-family: 'Rubik', sans-serif;
+}
+
+.company-info p {
+  font-size: 17px;
+  line-height: 28px;
+  color: #767e8c;
+  text-align: justify;
+}
+
+.border {
+  border: 1px solid #9c9c9c;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.company-contact i {
+  color: #264f8c;
+}
+
+.company-contact button {
+  color: #9b9fa2;
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.company-contact button:hover {
+  color: red;
+}
+
+.btn {
+  margin-top: 10px;
+}
+.column1 button {
+  color: white;
+  background-color: #212121;
+  border: #e96562;
+  cursor: pointer;
+  margin-top: 40px;
+  font-size: 30px;
+  margin-left: 150px;
+}
+
+.column1 button:hover {
+  background-color: #212121;
+  color: blue;
+}
+
+.column1 p {
+  font-size: 14px;
+  line-height: 25px;
+  color: #868686;
+  margin-left: 150px;
+  font-family: 'Rubik', sans-serif;
+  margin-top: 30px;
+}
+
+.column2 h3 {
+  color: white;
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-family: 'Rubik', sans-serif;
+  margin-left: 200px;
+  margin-top: 50px;
+}
+
+.column2 button {
+  color: #9b9fa2;
+  background-color: #212121;
+  border: #e96562;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 15px;
+  margin-left: 200px;
+}
+
+.column2 button:hover {
+  background-color: #212121;
+  color: red;
+}
+
+.column2 li {
+  list-style: none;
+}
+
+.column3 {
+  color: white;
+  font-family: 'Rubik', sans-serif;
+  margin-left: 200px;
+  margin-top: 50px;
+}
+
+.column3 h3 {
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.column3 p {
+  font-size: 18px;
+  color: #9b9fa2;
+  margin: 5px 10px 5px 0;
+}
+
+.column3 button {
+  color: #9b9fa2;
+  background-color: #212121;
+  border: 1px solid #212121;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px 10px;
+}
+
+.column3 button:hover {
+  color: red;
+}
+
+.email,
+.phone {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.address {
+  margin-top: 20px;
+}
+
+.address p {
+  color: #9b9fa2;
+}
+
+.columns {
+  display: flex;
+  border: 1px #212121;
+  background-color: #212121;
+  padding-bottom: 50px;
+  margin-top: 30px;
+}
+
+.designby {
+  border: 1px #191919;
+  background-color: #191919;
+  padding-bottom: 20px;
+  display: flex;
+
+}
+
+.designby P {
+  color: white;
+  margin-left: 650px;
+  padding-top: 10px;
+
+}
+
+.designby button {
+  margin-left: 1px;
+
+  color: #9b9fa2;
+  background-color: #191919;
+  border: 1px solid #191919;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 10px;
+}
+
+.designby button:hover {
+  color: red;
+}
